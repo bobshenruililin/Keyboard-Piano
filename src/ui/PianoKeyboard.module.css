@@ -1,0 +1,123 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 var(--space-3) var(--space-4);
+  background: linear-gradient(180deg, #3a465c 0%, var(--keybed) 40%, var(--keybed-edge));
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.wrapCompact {
+  padding-bottom: var(--space-3);
+}
+
+.inner {
+  position: relative;
+  height: 220px;
+  min-width: 720px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+
+.wrapCompact .inner {
+  height: 140px;
+}
+
+.whiteRow {
+  display: flex;
+  height: 100%;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.white {
+  flex: 1;
+  border: none;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #fffcf5 0%, var(--key-white) 100%);
+  box-shadow: var(--shadow-key);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
+  color: var(--ink-muted);
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+.white:hover {
+  background: #fff;
+}
+
+.whiteActive {
+  background: var(--key-white-active) !important;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(26, 35, 50, 0.12);
+  animation: keyPulse 0.45s var(--ease-out);
+  color: var(--accent);
+}
+
+.whiteGuide {
+  box-shadow: inset 0 0 0 2px var(--key-guide), var(--shadow-key);
+}
+
+.whiteScale {
+  background: linear-gradient(180deg, #fffcf5 0%, #e6f5f2 100%);
+}
+
+.blackRow {
+  position: absolute;
+  inset: 0 0 35% 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.black {
+  position: absolute;
+  width: 4.2%;
+  height: 100%;
+  border: none;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #3a465c 0%, var(--key-black) 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast);
+  color: rgba(244, 241, 232, 0.7);
+  font-size: 0.55rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.blackActive {
+  background: var(--key-black-active) !important;
+  transform: translateY(2px);
+  animation: keyPulse 0.45s var(--ease-out);
+}
+
+.blackGuide {
+  box-shadow: inset 0 0 0 2px var(--key-guide);
+}
+
+.blackScale {
+  background: linear-gradient(180deg, #2a5a54 0%, #1a3d38 100%);
+}
+
+.label {
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .inner {
+    height: 130px;
+    min-width: 560px;
+  }
+}
