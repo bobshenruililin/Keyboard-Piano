@@ -228,9 +228,9 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  // Keyboard mapper
+  // Keyboard mapper — Free Play / studio only (Typealong has its own engine)
   useEffect(() => {
-    if (mode === 'landing') {
+    if (mode === 'landing' || mode === 'typealong') {
       mapperRef.current?.detach()
       return
     }
@@ -301,9 +301,9 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     }
   }, [loopA, loopB])
 
-  // Global ? help shortcut
+  // Global ? help shortcut (Free Play / studio)
   useEffect(() => {
-    if (mode === 'landing') return
+    if (mode === 'landing' || mode === 'typealong') return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === '?' || (e.code === 'Slash' && e.shiftKey)) {
         const t = e.target

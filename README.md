@@ -1,6 +1,15 @@
-# Keytone — Keyboard Piano Studio
+# Keytone — Typealong
 
-Turn your computer keyboard into an expressive piano and composer sketchpad. Type notes like you type words: home-row keys play the scale, **Shift** (or `'`) sharpens by a semitone, **Space** sustains. Record takes, import existing MIDI, bounce WAV, and explore multiple tones — all in the browser.
+**Type the song. Hear the music.**
+
+Keytone turns melodies into paragraphs of keyboard characters. Each character is a key on your computer keyboard; typing it plays the note. The paragraph does not need to mean anything as language — it is a fingering script for your hands.
+
+## Two modes
+
+| Mode | What it is |
+|------|------------|
+| **Typealong** (primary) | Pick or upload a song → type the paragraph → hear the melody |
+| **Free play** | Open piano studio for composers (record, MIDI I/O, theory, tones) |
 
 ## Quick start
 
@@ -9,65 +18,50 @@ npm install
 npm run dev
 ```
 
-Open the local URL Vite prints, click **Open Studio**, and play.
+Click **Play a song**, pick a catalog track (or upload a `.mid`), and type the highlighted characters.
 
 ```bash
-npm run build    # production build → dist/
-npm run preview  # preview the production build
+npm run build
+npm run preview
 ```
 
-Deploy `dist/` to any static host (GitHub Pages, Netlify, etc.). `vite.config.ts` uses `base: './'` for relative asset paths.
+## How the paragraph works
 
-## Keyboard map
+- Keys map to notes (home row `A`–`;` around middle C, plus upper/lower rows).
+- **lowercase** = natural note on that key.
+- **UPPERCASE** = same key with **Shift** held (sharp / +1 semitone).
+- Spaces are rests (auto-skipped). Wrong key = miss; stay on the character until correct.
 
-| Keys | Action |
-|------|--------|
-| `A`–`;` | Home-row notes (around middle C) |
-| `Q`–`P` | Upper register |
-| `C`–`.` | Lower register |
-| `Shift` or `'` | Sharp (#) — raise by one semitone |
-| `Space` | Sustain pedal |
-| `Z` / `X` | Octave down / up |
-| `[` / `]` | Velocity softer / louder |
-| `?` | Shortcut help |
-| `Ctrl/⌘ + R` | Toggle record |
-| `Ctrl/⌘ + Enter` | Play / pause |
+Example idea: C D D♯ E might become something like `asDf` depending on the layout.
 
-Settings → Default key map lists every binding with the current octave.
+## Song library
 
-## Features
+- Searchable built-in catalog (folk, classical motifs, technique drills).
+- **Upload MIDI** — melody is extracted (highest note per onset) and converted to a paragraph.
+- There is no “Google any commercial song” API; upload + catalog is the honest v1. A `SongSource` interface is ready for a future MIDI-search provider.
 
-- **8 instruments** — Concert Piano, Electric Piano, Reed Organ, Warm Strings, Synth Lead, Synth Bass, Celesta Bell, Ambient Pad (ADSR, filter, presence)
-- **FX bus** — reverb, delay, chorus, brightness
-- **On-screen piano** — pointer playable, mirrors typed notes, scale highlights, play-along guides
-- **Record / playback** — transport, metronome, quantize (1/4 · 1/8 · 1/16), undo/redo
-- **Piano roll** — double-click to add, drag to move, Delete to remove
-- **Library** — bundled demos + A–B loop + mute-guide practice mode
-- **Import / export** — load `.mid` files; export performance as MIDI or WAV
-- **Theory** — live chord detection, key/mode picker, diatonic chord chips
-- **Autosave** — prefs and last take in `localStorage`
+## Free play (composer studio)
+
+From the landing page or Typealong, open **Free play** for:
+
+- Live keyboard piano + on-screen keybed
+- 8 instruments + FX
+- Record / piano roll / metronome / quantize
+- MIDI import-export and WAV bounce
+- Theory helpers
 
 ## Project layout
 
 ```
 src/
-  audio/          AudioEngine, instruments, FX bus
-  input/          KeyboardMapper + layout
-  studio/         Recorder, Playback, MIDI/WAV I/O, theory, metronome
-  state/          React studio context + prefs
-  ui/             Landing, Studio, piano, roll, panels
-  data/demos.ts   Built-in play-along pieces
-public/demos/     Sample .mid files
+  typealong/     extractMelody, notesToParagraph, engine, catalog, SongSource
+  ui/typealong/  Song picker, run screen, results
+  audio/         Tone.js engine (shared)
+  input/         Keyboard layout (shared)
+  studio/        Free-play DAW modules
+  ui/            Landing + Free play studio
 ```
-
-## Accessibility
-
-Keytone is designed for people who already type: modifiers (sharp / sustain) mirror typing muscle memory. The on-screen keyboard is fully operable with pointer input; keys expose ARIA labels and pressed state. Prefer desktop or tablet for the full typing layout; phones get the visual keybed and transport.
 
 ## Tech
 
 React 19 · TypeScript · Vite · Tone.js · `@tonejs/midi`
-
-## License
-
-Demo melodies are traditional / original Keytone sketches for practice only.

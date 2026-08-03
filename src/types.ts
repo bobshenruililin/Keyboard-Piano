@@ -64,7 +64,7 @@ export type RecordState = 'idle' | 'armed' | 'recording' | 'stopped'
 
 export type NoteLabelMode = 'none' | 'names' | 'solfege' | 'midi'
 
-export type AppMode = 'landing' | 'studio' | 'practice'
+export type AppMode = 'landing' | 'typealong' | 'studio' | 'practice' | 'freeplay'
 
 export type PanelId = 'instruments' | 'theory' | 'library' | 'settings' | null
 

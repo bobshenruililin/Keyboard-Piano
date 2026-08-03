@@ -25,7 +25,14 @@ export function Studio() {
               Tone <strong>{instrument.name}</strong>
             </span>
             <span>
-              Mode <strong>{mode === 'practice' ? 'Practice' : 'Studio'}</strong>
+              Mode{' '}
+              <strong>
+                {mode === 'practice'
+                  ? 'Practice'
+                  : mode === 'freeplay'
+                    ? 'Free play'
+                    : 'Studio'}
+              </strong>
             </span>
             <span>
               Notes <strong>{notes.length}</strong>

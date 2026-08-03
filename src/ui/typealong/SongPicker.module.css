@@ -1,0 +1,165 @@
+.picker {
+  min-height: 100vh;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  animation: fadeUp var(--dur-slow) var(--ease-out) both;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.linkBtn {
+  appearance: none;
+  border: 1.5px solid rgba(26, 35, 50, 0.14);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.linkBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: var(--space-2);
+}
+
+.sub {
+  color: var(--ink-muted);
+  margin-bottom: var(--space-5);
+  max-width: 36rem;
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.search {
+  flex: 1;
+  min-width: 200px;
+  appearance: none;
+  border: 1.5px solid rgba(26, 35, 50, 0.12);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+}
+
+.upload {
+  appearance: none;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.25);
+}
+
+.upload input {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  appearance: none;
+  text-align: left;
+  border: 1.5px solid transparent;
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cardMeta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.diff {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.diffChallenge {
+  color: var(--warn);
+  background: rgba(180, 83, 9, 0.12);
+}
+
+.empty {
+  color: var(--ink-faint);
+  padding: var(--space-6) 0;
+}
+
+.error {
+  color: var(--danger);
+  margin-bottom: var(--space-3);
+  font-size: 0.9rem;
+}

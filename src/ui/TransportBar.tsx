@@ -162,6 +162,13 @@ export function TransportBar() {
       <div className={styles.group}>
         <button
           type="button"
+          className={styles.btn}
+          onClick={() => setMode('typealong')}
+        >
+          Typealong
+        </button>
+        <button
+          type="button"
           className={panel === 'instruments' ? styles.btnActive : styles.btn}
           onClick={() => setPanel(panel === 'instruments' ? null : 'instruments')}
         >

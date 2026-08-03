@@ -3,12 +3,16 @@ import { PianoKeyboard } from './PianoKeyboard'
 import { useStudio } from '../state/StudioContext'
 
 export function Landing() {
-  const { setMode, ensureAudio, setPanel } = useStudio()
+  const { setMode, ensureAudio } = useStudio()
 
-  const openStudio = async (openLibrary = false) => {
+  const openTypealong = async () => {
     await ensureAudio()
-    setMode('studio')
-    if (openLibrary) setPanel('library')
+    setMode('typealong')
+  }
+
+  const openFreePlay = async () => {
+    await ensureAudio()
+    setMode('freeplay')
   }
 
   return (
@@ -17,31 +21,27 @@ export function Landing() {
         <header>
           <h1 className={styles.brand}>Keytone</h1>
           <p className={styles.tagline}>
-            Your keyboard is already an instrument. Type notes, hold Shift for
-            sharps, record ideas, and import music — built for typists and
-            composers alike.
+            Type the song. Hear the music. Songs become paragraphs of keyboard
+            characters — each key is a note. It doesn&apos;t need to mean anything
+            as language. It needs to sound right under your fingers.
           </p>
           <div className={styles.ctaRow}>
-            <button type="button" className={styles.ctaPrimary} onClick={() => void openStudio()}>
-              Open Studio
+            <button type="button" className={styles.ctaPrimary} onClick={() => void openTypealong()}>
+              Play a song
             </button>
-            <button
-              type="button"
-              className={styles.ctaSecondary}
-              onClick={() => void openStudio(true)}
-            >
-              Try a demo song
+            <button type="button" className={styles.ctaSecondary} onClick={() => void openFreePlay()}>
+              Free play
             </button>
           </div>
           <p className={styles.a11yNote}>
-            No music hardware required. Home-row keys play white notes; Shift or{' '}
-            <kbd>&apos;</kbd> sharpens. Space sustains. Works entirely in your
-            browser.
+            Typealong turns melodies into fingering scripts (lowercase = natural,
+            Shift/UPPERCASE = sharp). Free play is the open piano studio for
+            composers. No music hardware required.
           </p>
         </header>
 
         <div className={styles.heroKeybed} aria-hidden="true">
-          <p className={styles.heroHint}>Full-bleed keybed — press Open Studio to play</p>
+          <p className={styles.heroHint}>Your keyboard is the instrument</p>
           <PianoKeyboard interactive={false} compact />
         </div>
       </div>
