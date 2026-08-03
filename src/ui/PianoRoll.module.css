@@ -1,0 +1,89 @@
+.roll {
+  position: relative;
+  height: 220px;
+  background: var(--surface);
+  border-top: 1px solid rgba(26, 35, 50, 0.08);
+  overflow: auto;
+  user-select: none;
+}
+
+.canvas {
+  position: relative;
+  height: 100%;
+  min-width: 100%;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(26, 35, 50, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 35, 50, 0.05) 1px, transparent 1px);
+  background-size: var(--beat-w, 48px) 8px, 100% 8px;
+  pointer-events: none;
+}
+
+.barLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(26, 35, 50, 0.18);
+  pointer-events: none;
+}
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-glow);
+  pointer-events: none;
+  z-index: 5;
+  animation: playheadGlide 0.3s var(--ease-out);
+}
+
+.note {
+  position: absolute;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.85;
+  cursor: grab;
+  z-index: 2;
+  min-width: 4px;
+  border: none;
+  padding: 0;
+}
+
+.noteSelected {
+  background: var(--warn);
+  outline: 2px solid rgba(180, 83, 9, 0.4);
+  z-index: 3;
+}
+
+.note:hover {
+  opacity: 1;
+}
+
+.hint {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-2);
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.loopRegion {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(15, 118, 110, 0.08);
+  border-left: 2px dashed var(--accent);
+  border-right: 2px dashed var(--accent);
+  pointer-events: none;
+  z-index: 1;
+}

@@ -1,0 +1,79 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 35, 50, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: var(--space-4);
+  animation: fadeUp var(--dur-fast) var(--ease-out);
+}
+
+.sheet {
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  box-shadow: 0 24px 64px rgba(26, 35, 50, 0.25);
+}
+
+.sheet h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-3);
+}
+
+.sheet p {
+  color: var(--ink-muted);
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.45rem 0.3rem;
+  border-bottom: 1px solid rgba(26, 35, 50, 0.08);
+}
+
+.table th {
+  color: var(--ink-faint);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table kbd {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  background: var(--bg-deep);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(26, 35, 50, 0.1);
+}
+
+.closeRow {
+  margin-top: var(--space-4);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.closeBtn {
+  appearance: none;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
