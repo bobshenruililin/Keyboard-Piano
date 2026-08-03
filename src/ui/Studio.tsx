@@ -22,16 +22,16 @@ export function Studio() {
           <PianoRoll />
           <div className={styles.statusStrip}>
             <span>
-              <strong>{instrument.name}</strong>
+              Tone <strong>{instrument.name}</strong>
             </span>
             <span>
-              Mode: <strong>{mode === 'practice' ? 'Practice' : 'Studio'}</strong>
+              Mode <strong>{mode === 'practice' ? 'Practice' : 'Studio'}</strong>
             </span>
             <span>
-              Notes: <strong>{notes.length}</strong>
+              Notes <strong>{notes.length}</strong>
             </span>
             <span>
-              Rec: <strong>{recordState}</strong>
+              Rec <strong>{recordState}</strong>
             </span>
             <span>Press ? for shortcuts</span>
           </div>

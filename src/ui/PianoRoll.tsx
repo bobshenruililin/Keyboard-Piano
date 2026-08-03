@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStudio } from '../state/StudioContext'
 import styles from './PianoRoll.module.css'
 
@@ -21,6 +21,7 @@ export function PianoRoll() {
     loopB,
   } = useStudio()
 
+  const rollRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{
     id: string
     startX: number
@@ -37,11 +38,36 @@ export function PianoRoll() {
 
   const yForMidi = (midi: number) => (HIGH - midi) * ROW_H
 
+  // Keep middle-C / current notes in view
+  useEffect(() => {
+    const el = rollRef.current
+    if (!el) return
+    const focusMidi =
+      notes.length > 0
+        ? Math.round(notes.reduce((s, n) => s + n.midi, 0) / notes.length)
+        : 64
+    const targetY = yForMidi(focusMidi) - el.clientHeight / 2
+    el.scrollTop = Math.max(0, targetY)
+  }, [notes])
+
+  // Follow playhead horizontally while playing
+  useEffect(() => {
+    if (!isPlaying) return
+    const el = rollRef.current
+    if (!el) return
+    const x = playheadBeats * BEAT_W
+    const left = el.scrollLeft
+    const right = left + el.clientWidth
+    if (x < left + 40 || x > right - 80) {
+      el.scrollLeft = Math.max(0, x - el.clientWidth * 0.25)
+    }
+  }, [playheadBeats, isPlaying])
+
   const onBgDoubleClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       const rect = e.currentTarget.getBoundingClientRect()
-      const x = e.clientX - rect.left + e.currentTarget.scrollLeft
-      const y = e.clientY - rect.top + e.currentTarget.scrollTop
+      const x = e.clientX - rect.left + (rollRef.current?.scrollLeft ?? 0)
+      const y = e.clientY - rect.top + (rollRef.current?.scrollTop ?? 0)
       const startBeats = Math.round((x / BEAT_W) * 4) / 4
       const midi = Math.round(HIGH - y / ROW_H)
       if (midi < LOW || midi > HIGH) return
@@ -59,6 +85,7 @@ export function PianoRoll() {
 
   return (
     <div
+      ref={rollRef}
       className={styles.roll}
       style={{ ['--beat-w' as string]: `${BEAT_W}px` }}
       onKeyDown={(e) => {
